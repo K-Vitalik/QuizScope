@@ -1,0 +1,30 @@
+@startuml
+actor Student as S
+participant "React UI" as UI
+participant "Express API" as API
+participant "Auth adapter" as Auth
+participant "AttemptService" as Attempt
+participant "ResultService" as Result
+participant "TopicRecommendationStrategy" as Strategy
+database "Repository\n(JSON / Firestore)" as Repo
+S -> UI : Завершити тест
+UI -> API : POST /api/attempts/:id/submit\nBearer token, answers
+API -> Auth : authenticate(token)
+Auth --> API : user + role
+API -> Attempt : submit(user, id, answers)
+Attempt -> Repo : mutate(attempts, id, operation)
+Repo -> Attempt : знімок спроби
+alt Уже завершена спроба
+ Attempt --> Repo : повернути збережену спробу
+else Нова перевірка
+ Attempt -> Result : grade(questions, answers)
+ Result -> Strategy : analyze(rows)
+ Strategy --> Result : topics + status
+ Result --> Attempt : correct, total, percent, rows, topics
+ Attempt --> Repo : completed attempt
+end
+Repo --> Attempt : атомарно збережений запис
+Attempt --> API : результат
+API --> UI : 200 JSON
+UI --> S : оцінка, помилки, рекомендації
+@enduml

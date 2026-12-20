@@ -6,3 +6,6 @@ data/
 *serviceAccount*.json
 *service-account*.json
 *.log
+
+playwright-report/
+test-results/

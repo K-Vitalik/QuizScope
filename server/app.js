@@ -11,6 +11,17 @@ export function makeApp({repo,auth,provider,serveUi=true}) {
   app.use('/api', (req,res,next)=> {
     res.set('Cache-Control','no-store');res.set('X-Content-Type-Options','nosniff');next();
   });
+  app.param('id',(req,res,next,id)=>{
+    if(!/^[A-Za-z0-9_-]{1,120}$/.test(id)||['__proto__','constructor','prototype'].includes(id))return next(new AppError('Некоректний ідентифікатор.',400));
+    next();
+  });
+  app.use('/api',(req,res,next)=>{
+    if(['POST','PUT','PATCH'].includes(req.method)){
+      if(req.body===undefined)req.body={};
+      if(!req.body||typeof req.body!=='object'||Array.isArray(req.body))return next(new AppError('Некоректний формат даних.',400));
+    }
+    next();
+  });
   const tests=new TestService(repo),attempts=new AttemptService(repo),users=new UserService(repo);
   app.get('/api/health',(req,res)=>res.json({status:'ok',provider}));
   const loginAttempts=new Map();

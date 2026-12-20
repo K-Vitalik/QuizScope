@@ -1,0 +1,34 @@
+@startuml
+left to right direction
+actor "Студент" as S
+actor "Викладач" as T
+actor "Адміністратор" as A
+rectangle "QuizScope" {
+ usecase "Зареєструватися" as UC1
+ usecase "Увійти / вийти" as UC2
+ usecase "Знайти та фільтрувати тест" as UC3
+ usecase "Пройти тест" as UC4
+ usecase "Автоматично оцінити спробу" as UC5
+ usecase "Історія та помилки" as UC6
+ usecase "Переглянути рекомендації" as UC7
+ usecase "Створити / редагувати /\nархівувати тест і питання" as UC8
+ usecase "Опублікувати тест" as UC9
+ usecase "Статистика власних тестів" as UC10
+ usecase "Призначити роль" as UC11
+ usecase "Блокувати акаунт" as UC12
+}
+S -- UC1
+S -- UC2
+S -- UC3
+S -- UC4
+S -- UC6
+S -- UC7
+UC4 ..> UC5 : <<include>>
+T -- UC2
+T -- UC8
+T -- UC9
+T -- UC10
+A -- UC2
+A -- UC11
+A -- UC12
+@enduml

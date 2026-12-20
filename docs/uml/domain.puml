@@ -1,0 +1,51 @@
+@startuml
+left to right direction
+class User <<record>> {
+ id
+ name
+ email
+ role
+ blocked
+ createdAt
+}
+class Test <<record>> {
+ id
+ teacherId
+ title
+ description
+ category
+ difficulty
+ status
+ version
+}
+class Question <<record>> {
+ id
+ prompt
+ topic
+ options[]
+ correctIndex
+}
+class Attempt <<record>> {
+ id
+ testId
+ studentId
+ teacherId
+ version
+ status
+ startedAt
+ completedAt
+}
+class Result <<record>> {
+ correct
+ total
+ percent
+ rows[]
+ topics[]
+}
+User "1" -- "0..*" Test : author >
+User "1" -- "0..*" Attempt : student >
+Test "1" *-- "0..100" Question
+Test "1" -- "0..*" Attempt
+Attempt "1" *-- "1..100" Question : snapshot
+Attempt "1" *-- "0..1" Result
+@enduml
