@@ -1,0 +1,64 @@
+@startuml
+skinparam classAttributeIconSize 0
+interface Repository {
+ + get(collection, id)
+ + list(collection)
+ + create(collection, record)
+ + put(collection, record)
+ + mutate(collection, id, operation)
+}
+class JsonRepository
+class FirestoreRepository
+Repository <|.. JsonRepository
+Repository <|.. FirestoreRepository
+class TestService {
+ + catalog(user, filters)
+ + mine(user)
+ + create(user, input)
+ + update(user, id, input)
+ + publish(user, id)
+ + archive(user, id)
+}
+class AttemptService {
+ + start(user, testId)
+ + submit(user, id, answers)
+ + history(user)
+ + latest(user)
+ + stats(user)
+}
+class UserService {
+ + all(user)
+ + change(user, id, input)
+}
+class ResultService {
+ + grade(questions, answers)
+}
+interface RecommendationStrategy {
+ + analyze(rows)
+}
+class TopicRecommendationStrategy {
+ - threshold = 60
+ - minQuestions = 3
+ + analyze(rows)
+}
+RecommendationStrategy <|.. TopicRecommendationStrategy
+AttemptService --> ResultService
+ResultService --> RecommendationStrategy
+TestService --> Repository
+AttemptService --> Repository
+UserService --> Repository
+class LocalAuth {
+ + createUser(input, role)
+ + login(email, password)
+ + authenticate(token)
+ + logout(token)
+}
+class FirebaseAuth {
+ + createUser(input, role)
+ + login(email, password)
+ + authenticate(token)
+ + logout(token)
+}
+LocalAuth --> Repository
+FirebaseAuth --> Repository
+@enduml
